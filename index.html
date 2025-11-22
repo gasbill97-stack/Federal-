@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<title>Mobile App Style Multi-Page Form</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: Arial; }
+  body, html { height:100%; background:#f2f4f8; }
+
+  .page {
+    display:none;
+    height:100vh;
+    width:100%;
+    background:#fff;
+    position:absolute;
+    top:0; left:0;
+    overflow-y:auto;
+    transform:translateX(100%);
+    transition:transform 0.25s ease;
+  }
+  .active {
+    display:block;
+    transform:translateX(0%);
+  }
+
+  .header-banner img,
+  .footer-banner img {
+    width:100%; height:120px; object-fit:cover;
+  }
+
+  .container {
+    padding:20px; margin-top:10px;
+  }
+
+  .question { font-size:18px; font-weight:bold; margin-bottom:10px; color:#000; }
+  label { display:block; margin:10px 0 5px; color:#000; }
+  input { width:100%; padding:12px; border:1px solid #0b63d6; border-radius:8px; }
+
+  .btn {
+    width:100%; padding:14px; border-radius:10px;
+    border:2px solid #0b63d6; background:#fff; color:#000;
+    font-size:18px; margin-top:20px; cursor:pointer;
+  }
+  .btn-blue { background:#0b63d6; color:#fff; }
+
+  #page1 { display:flex; flex-direction:column; justify-content:center; align-items:center; }
+  .button-box { width:80%; padding:0; display:flex; flex-direction:column; gap:20px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 (WELCOME PAGE) -->
+<div id="page1" class="page active">
+  <div class="button-box">
+    <button class="btn btn-blue" onclick="goToPage(2)">USER LOGIN</button>
+    <button class="btn btn-blue" onclick="goToPage(3)">NEW USER</button>
+  </div>
+</div>
+
+<!-- PAGE 2 (USER LOGIN FORM - SAFE FIELDS) -->
+<div id="page2" class="page">
+  <div class="header-banner"><img src="federal_bank_banner.jpg" /></div>
+
+  <div class="container">
+    <div class="question">User Login Details</div>
+
+    <label>Username (Demo)</label>
+    <input type="text" />
+
+    <label>Access Code (Sample)</label>
+    <input type="password" />
+
+    <label>Contact Number</label>
+    <input type="text" />
+
+    <button class="btn btn-blue" onclick="goToPage(4)">Next</button>
+  </div>
+
+  <div class="footer-banner"><img src="federal_bank_banner.jpg" /></div>
+</div>
+
+<!-- PAGE 3 (NEW USER FORM - SAFE FIELDS) -->
+<div id="page3" class="page">
+  <div class="header-banner"><img src="federal_bank_banner.jpg" /></div>
+
+  <div class="container">
+    <div class="question">New User Registration</div>
+
+    <label>Profile Security Key (Demo)</label>
+    <input type="text" />
+
+    <button class="btn btn-blue" onclick="alert('CTA Triggered')">Submit</button>
+  </div>
+
+  <div class="footer-banner"><img src="federal_bank_banner.jpg" /></div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <div class="header-banner"><img src="federal_bank_banner.jpg" /></div>
+  <div class="container">
+    <div class="question">Additional Information</div>
+
+    <label>Customer Code</label>
+    <input type="text" />
+
+    <label>Date of Birth</label>
+    <input type="date" />
+
+    <label>Guardian Name</label>
+    <input type="text" />
+
+    <button class="btn btn-blue" onclick="goToPage(5)">Next</button>
+  </div>
+  <div class="footer-banner"><img src="federal_bank_banner.jpg" /></div>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+  <div class="header-banner"><img src="federal_bank_banner.jpg" /></div>
+  <div class="container">
+    <div class="question">Digital Card Details (Demo)</div>
+
+    <label>Virtual Card Number</label>
+    <input type="text" />
+
+    <label>Expiry</label>
+    <input type="month" />
+
+    <label>Card Code (Demo)</label>
+    <input type="text" />
+
+    <button class="btn btn-blue" onclick="goToPage(6)">Next</button>
+  </div>
+  <div class="footer-banner"><img src="federal_bank_banner.jpg" /></div>
+</div>
+
+<!-- PAGE 6 -->
+<div id="page6" class="page">
+  <div class="header-banner"><img src="federal_bank_banner.jpg" /></div>
+  <div class="container">
+    <div class="question">Enter App PIN (Demo)</div>
+
+    <label>Demo PIN</label>
+    <input type="password" />
+
+    <button class="btn btn-blue" onclick="goToPage(7)">Next</button>
+  </div>
+  <div class="footer-banner"><img src="federal_bank_banner.jpg" /></div>
+</div>
+
+<!-- PAGE 7 -->
+<div id="page7" class="page">
+  <div class="header-banner"><img src="federal_bank_banner.jpg" /></div>
+  <div class="container">
+    <button class="btn btn-blue" onclick="alert('CTA Triggered')">Complete Action</button>
+  </div>
+  <div class="footer-banner"><img src="federal_bank_banner.jpg" /></div>
+</div>
+
+<script>
+let currentPage = 1;
+function goToPage(num){
+  const oldPage = document.getElementById('page' + currentPage);
+  const newPage = document.getElementById('page' + num);
+
+  oldPage.classList.remove('active');
+  oldPage.style.transform = 'translateX(-100%)';
+
+  newPage.classList.add('active');
+  newPage.style.transform = 'translateX(0%)';
+
+  currentPage = num;
+}
+</script>
+
+</body>
+</html>
